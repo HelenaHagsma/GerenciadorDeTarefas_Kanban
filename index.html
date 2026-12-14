@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="text/javascript" src="js/script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Gerenciador de Tarefas</h1>
+  </header>
+
+  <main>
+    <section class="formulario">
+      <h2 id="tituloFormulario">Cadastrar tarefa</h2>
+      <form id="formTarefa">
+        <label for="titulo">Título</label>
+        <input type="text" id="titulo" required>
+
+        <label for="descricao">Descrição</label>
+        <textarea id="descricao" required></textarea>
+
+        <label for="prioridade">Prioridade</label>
+        <select id="prioridade" required>
+          <option value="">Selecione</option>
+          <option value="baixa">Baixa</option>
+          <option value="media">Média</option>
+          <option value="alta">Alta</option>
+        </select>
+
+        <label for="prazo">Prazo</label>
+        <input type="date" id="prazo" required>
+
+        <button type="submit" id="botaoSalvar">Adicionar tarefa</button>
+        <button type="button" id="botaoCancelar" class="escondido">Cancelar edição</button>
+      </form>
+    </section>
+
+    <section class="quadro">
+      <div class="coluna">
+        <h2>A fazer (<span id="totalAFazer">0</span>)</h2>
+        <div id="listaAFazer"></div>
+      </div>
+      <div class="coluna">
+        <h2>Em andamento (<span id="totalAndamento">0</span>)</h2>
+        <div id="listaAndamento"></div>
+      </div>
+      <div class="coluna">
+        <h2>Concluídas (<span id="totalConcluidas">0</span>)</h2>
+        <div id="listaConcluidas"></div>
+      </div>
+    </section>
+
+    <section class="grafico">
+      <h2>Distribuição das tarefas</h2>
+      <div class="grafico-container">
+        <canvas id="graficoTarefas"></canvas>
+      </div>
+    </section>
+  </main>
+    
+</body>
+</html>
